@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Report - Speak for the Streets</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="accessibility.css" />
+  <style>
+    :root {
+      --primary-color: #111;
+      --secondary-color: #fff;
+      --accent-color: #2ecc71;
+      --bg-color: #f0f2f5;
+      --font-scale: 1;
+      --base-font-size: 16px;
+    }
+
+    html {
+      font-size: calc(var(--base-font-size) * var(--font-scale));
+    }
+
+    body.dark {
+      --primary-color: #fff;
+      --secondary-color: #111;
+      --bg-color: #181818;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--primary-color);
+    }
+
+    header {
+      background-color: #000;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .back-btn {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+
+    .title { font-weight: bold; font-size: 1.2rem; }
+
+    #main-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    body.dark .form-card {
+      background: #222;
+      color: white;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    body.dark input,
+    body.dark textarea,
+    body.dark select {
+      background: #333;
+      color: white;
+      border-color: #555;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: #2ecc71;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .submit-btn:hover { background: #27ae60; }
+
+    .image-upload {
+      border: 2px dashed #ddd;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-upload:hover {
+      border-color: #2ecc71;
+    }
+
+    .image-upload.has-image {
+      border-style: solid;
+      border-color: #2ecc71;
+      background: #f0fff4;
+    }
+
+    .image-preview {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+
+    .remove-image-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 18px;
+      display: none;
+    }
+
+    .image-upload.has-image .remove-image-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #2ecc71;
+      color: #000;
+      padding: 8px;
+      text-decoration: none;
+      z-index: 10000;
+      border-radius: 0 0 4px 0;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .success-message {
+      display: none;
+      background: #2ecc71;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <a href="index.html" class="back-btn" aria-label="Go back to home">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    </a>
+    <div class="title">Create Report</div>
+    <div style="width: 24px;"></div>
+  </header>
+
+  <main id="main-content" role="main" tabindex="-1">
+    <div class="success-message" id="successMessage" role="alert" aria-live="polite">
+      <i class="fas fa-check-circle" aria-hidden="true"></i> 
+      Your report has been submitted successfully!
+    </div>
+
+    <div class="form-card">
+      <h1>Report a Civic Issue</h1>
+      <p>Help improve your community by reporting local issues.</p>
+
+      <form id="reportForm" novalidate>
+        <div class="form-group">
+          <label for="issueType">Issue Type <span aria-label="required">*</span></label>
+          <select id="issueType" name="issueType" required aria-required="true">
+            <option value="">Select an issue type</option>
+            <option value="pothole">Pothole</option>
+            <option value="streetlight">Street Light Issue</option>
+            <option value="garbage">Garbage/Trash</option>
+            <option value="water">Water Supply</option>
+            <option value="sewage">Sewage/Drainage</option>
+            <option value="road">Road Condition</option>
+            <option value="footpath">Footpath/Sidewalk</option>
+            <option value="traffic">Traffic Signal</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Issue Title <span aria-label="required">*</span></label>
+          <input type="text" id="title" name="title" placeholder="Brief description of the issue" required aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Detailed Description <span aria-label="required">*</span></label>
+          <textarea id="description" name="description" placeholder="Describe the issue in detail... Include location landmarks, duration of the problem, etc." required aria-required="true"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location <span aria-label="required">*</span></label>
+          <input type="text" id="location" name="location" placeholder="Street name, area, landmark" required aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="reporterName">Your Name</label>
+          <input type="text" id="reporterName" name="reporterName" placeholder="Your name (optional)" />
+        </div>
+
+        <div class="form-group">
+          <label for="reporterEmail">Your Email</label>
+          <input type="email" id="reporterEmail" name="reporterEmail" placeholder="email@example.com (optional)" />
+        </div>
+
+        <div class="form-group">
+          <label>Upload Image (Optional)</label>
+          <div class="image-upload" id="imageUpload" tabindex="0" role="button" aria-label="Upload an image">
+            <button type="button" class="remove-image-btn" id="removeImageBtn" aria-label="Remove image">×</button>
+            <div id="uploadPrompt">
+              <i class="fas fa-camera" style="font-size: 2rem; color: #2ecc71;" aria-hidden="true"></i>
+              <p>Click or tap to upload an image</p>
+            </div>
+            <img id="imagePreview" class="image-preview" style="display: none;" alt="Preview of uploaded image" />
+            <input type="file" id="imageInput" accept="image/*" style="display: none;" aria-label="Choose image file" />
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i> Submit Report
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="accessibility.js"></script>
+  <script>
+    // Form handling
+    const form = document.getElementById('reportForm');
+    const successMessage = document.getElementById('successMessage');
+    const imageUpload = document.getElementById('imageUpload');
+    const imageInput = document.getElementById('imageInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const uploadPrompt = document.getElementById('uploadPrompt');
+    const removeImageBtn = document.getElementById('removeImageBtn');
+    
+    let uploadedImageBase64 = null;
+    let uploadedImageName = null;
+
+    // Image upload click
+    imageUpload.addEventListener('click', (e) => {
+      // Don't trigger if clicking remove button
+      if (e.target === removeImageBtn || e.target.closest('#removeImageBtn')) {
+        return;
+      }
+      imageInput.click();
+    });
+    
+    imageUpload.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        imageInput.click();
+      }
+    });
+    
+    // Remove image button
+    removeImageBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      uploadedImageBase64 = null;
+      uploadedImageName = null;
+      imageInput.value = '';
+      imagePreview.style.display = 'none';
+      imagePreview.src = '';
+      uploadPrompt.style.display = 'block';
+      imageUpload.classList.remove('has-image');
+      
+      if (window.AccessibilityPanel?.announceToScreenReader) {
+        window.AccessibilityPanel.announceToScreenReader('Image removed');
+      }
+    });
+
+    imageInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        const file = e.target.files[0];
+        uploadedImageName = file.name;
+        
+        // Read file as base64
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          uploadedImageBase64 = event.target.result;
+          
+          // Show preview
+          imagePreview.src = uploadedImageBase64;
+          imagePreview.style.display = 'block';
+          uploadPrompt.style.display = 'none';
+          imageUpload.classList.add('has-image');
+          
+          // Announce to screen reader
+          if (window.AccessibilityPanel?.announceToScreenReader) {
+            window.AccessibilityPanel.announceToScreenReader(`Image ${file.name} selected and ready to upload`);
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Basic validation
+      const requiredFields = ['issueType', 'title', 'description', 'location'];
+      let isValid = true;
+
+      requiredFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (!field.value.trim()) {
+          isValid = false;
+          field.style.borderColor = '#e74c3c';
+        } else {
+          field.style.borderColor = '#ddd';
+        }
+      });
+
+      if (!isValid) {
+        // Announce error
+        if (window.AccessibilityPanel?.announceToScreenReader) {
+          window.AccessibilityPanel.announceToScreenReader('Please fill in all required fields');
+        }
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // Prepare form data
+      const formData = {
+        issueType: document.getElementById('issueType').value,
+        title: document.getElementById('title').value,
+        description: document.getElementById('description').value,
+        location: document.getElementById('location').value,
+        reporterName: document.getElementById('reporterName').value,
+        reporterEmail: document.getElementById('reporterEmail').value,
+        image: uploadedImageBase64,
+        imageAlt: uploadedImageName ? `Photo of ${document.getElementById('issueType').value} issue` : null,
+        icon: getIconForIssueType(document.getElementById('issueType').value)
+      };
+
+      // Store in localStorage for demo
+      const reports = JSON.parse(localStorage.getItem('reports') || '[]');
+      reports.push({
+        ...formData,
+        id: Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        status: 'pending',
+        votes: 0
+      });
+      localStorage.setItem('reports', JSON.stringify(reports));
+      
+      function getIconForIssueType(type) {
+        const icons = {
+          pothole: 'fa-car-crash',
+          streetlight: 'fa-lightbulb',
+          garbage: 'fa-trash',
+          water: 'fa-tint',
+          sewage: 'fa-water',
+          road: 'fa-road',
+          footpath: 'fa-wheelchair',
+          traffic: 'fa-traffic-light',
+          other: 'fa-exclamation-circle'
+        };
+        return icons[type] || 'fa-exclamation-circle';
+      }
+
+      // Show success
+      successMessage.style.display = 'block';
+      successMessage.scrollIntoView({ behavior: 'smooth' });
+      
+      if (window.AccessibilityPanel?.announceToScreenReader) {
+        window.AccessibilityPanel.announceToScreenReader('Report submitted successfully');
+      }
+
+      // Reset form and image
+      form.reset();
+      uploadedImageBase64 = null;
+      uploadedImageName = null;
+      imageInput.value = '';
+      imagePreview.style.display = 'none';
+      imagePreview.src = '';
+      uploadPrompt.style.display = 'block';
+      imageUpload.classList.remove('has-image');
+
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 5000);
+    });
+
+    // Clear error styling on input
+    document.querySelectorAll('input, textarea, select').forEach(field => {
+      field.addEventListener('input', () => {
+        field.style.borderColor = '#ddd';
+      });
+    });
+  </script>
+</body>
+</html>

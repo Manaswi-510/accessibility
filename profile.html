@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - Speak for the Streets</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="accessibility.css" />
+  <style>
+    :root {
+      --primary-color: #111;
+      --secondary-color: #fff;
+      --accent-color: #2ecc71;
+      --bg-color: #f0f2f5;
+      --font-scale: 1;
+      --base-font-size: 16px;
+    }
+
+    html {
+      font-size: calc(var(--base-font-size) * var(--font-scale));
+    }
+
+    body.dark {
+      --primary-color: #fff;
+      --secondary-color: #111;
+      --bg-color: #181818;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--primary-color);
+    }
+
+    header {
+      background-color: #000;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .back-btn {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+
+    .title { font-weight: bold; font-size: 1.2rem; }
+
+    #main-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    body.dark .profile-card {
+      background: #222;
+      color: white;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #2ecc71;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 3rem;
+      color: white;
+    }
+
+    .profile-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-email {
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    body.dark .profile-email {
+      color: #aaa;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      background: #f5f5f5;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    body.dark .stat-box {
+      background: #333;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2ecc71;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    body.dark .stat-label {
+      color: #aaa;
+    }
+
+    .my-reports {
+      margin-top: 2rem;
+    }
+
+    .my-reports h2 {
+      margin-bottom: 1rem;
+    }
+
+    .report-item {
+      background: white;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    body.dark .report-item {
+      background: #222;
+    }
+
+    .report-content {
+      flex: 1;
+    }
+
+    .report-image-thumb {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .report-image-placeholder-thumb {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .report-status {
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-resolved { background: #d4edda; color: #155724; }
+    .status-urgent { background: #f8d7da; color: #721c24; }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #2ecc71;
+      color: #000;
+      padding: 8px;
+      text-decoration: none;
+      z-index: 10000;
+      border-radius: 0 0 4px 0;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+
+    body.dark .empty-state {
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <a href="index.html" class="back-btn" aria-label="Go back to home">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    </a>
+    <div class="title">My Profile</div>
+    <div style="width: 24px;"></div>
+  </header>
+
+  <main id="main-content" role="main" tabindex="-1">
+    <div class="profile-card">
+      <div class="profile-avatar" role="img" aria-label="User avatar">
+        <i class="fas fa-user" aria-hidden="true"></i>
+      </div>
+      <div class="profile-name">Demo User</div>
+      <div class="profile-email">user@example.com</div>
+      
+      <div class="stats-grid" role="region" aria-label="User statistics">
+        <div class="stat-box">
+          <div class="stat-number" id="totalReports">0</div>
+          <div class="stat-label">Reports</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="resolvedReports">0</div>
+          <div class="stat-label">Resolved</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="totalVotes">0</div>
+          <div class="stat-label">Votes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="my-reports">
+      <h2>My Reports</h2>
+      <div id="reportsList">
+        <div class="empty-state">
+          <i class="fas fa-clipboard-list" style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true"></i>
+          <p>No reports yet. Create your first report!</p>
+          <a href="create.html" style="display: inline-block; margin-top: 1rem; padding: 0.8rem 1.5rem; background: #2ecc71; color: white; text-decoration: none; border-radius: 5px;">
+            Create Report
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="accessibility.js"></script>
+  <script>
+    function loadMyReports() {
+      const reports = JSON.parse(localStorage.getItem('reports') || '[]');
+      const container = document.getElementById('reportsList');
+      
+      // Update stats
+      document.getElementById('totalReports').textContent = reports.length;
+      document.getElementById('resolvedReports').textContent = reports.filter(r => r.status === 'resolved').length;
+      document.getElementById('totalVotes').textContent = reports.reduce((sum, r) => sum + (r.votes || 0), 0);
+
+      if (reports.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-clipboard-list" style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true"></i>
+            <p>No reports yet. Create your first report!</p>
+            <a href="create.html" style="display: inline-block; margin-top: 1rem; padding: 0.8rem 1.5rem; background: #2ecc71; color: white; text-decoration: none; border-radius: 5px;">
+              Create Report
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort by date (newest first)
+      reports.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      container.innerHTML = reports.map(report => {
+        // Create image HTML for thumbnail
+        const imageHtml = report.image 
+          ? `<img src="${report.image}" alt="${report.imageAlt || report.title}" class="report-image-thumb" loading="lazy">`
+          : `<div class="report-image-placeholder-thumb">
+               <i class="fas ${report.icon || 'fa-exclamation-circle'}" aria-hidden="true"></i>
+             </div>`;
+        
+        return `
+        <div class="report-item" role="article" aria-labelledby="report-title-${report.id}">
+          ${imageHtml}
+          <div class="report-content">
+            <strong id="report-title-${report.id}">${report.title}</strong>
+            <br><small>${report.date} - ${report.location}</small>
+            <br><span class="report-status status-${report.status}" role="status">
+              ${report.status.charAt(0).toUpperCase() + report.status.slice(1)}
+            </span>
+          </div>
+        </div>
+        `;
+      }).join('');
+    }
+
+    // Load reports when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      loadMyReports();
+      
+      if (window.AccessibilityPanel?.announceToScreenReader) {
+        window.AccessibilityPanel.announceToScreenReader('Profile page loaded');
+      }
+    });
+  </script>
+</body>
+</html>
